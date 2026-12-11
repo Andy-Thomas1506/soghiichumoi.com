@@ -1,0 +1,6 @@
+{
+  "name": "margin",
+  "description": "Không gian ghi chú cá nhân tối giản, hỗ trợ soạn thảo đa định dạng, nhãn phân loại và lưu trữ cục bộ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

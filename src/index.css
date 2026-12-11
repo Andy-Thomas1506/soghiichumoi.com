@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.22);
+  border-radius: 9999px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.38);
+}
+
+/* Rich text editor typography & interactive elements */
+.note-editor-content {
+  outline: none;
+  line-height: 1.72;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.note-editor-content:empty::before {
+  content: attr(data-placeholder);
+  color: rgb(148 163 184);
+  pointer-events: none;
+  display: block;
+}
+
+.dark .note-editor-content:empty::before {
+  color: rgb(100 116 139);
+}
+
+.note-editor-content h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-top: 1.1em;
+  margin-bottom: 0.45em;
+}
+
+.note-editor-content h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 0.95em;
+  margin-bottom: 0.4em;
+}
+
+.note-editor-content h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.8em;
+  margin-bottom: 0.35em;
+}
+
+.note-editor-content p {
+  margin-top: 0.25em;
+  margin-bottom: 0.55em;
+}
+
+.note-editor-content ul {
+  list-style-type: disc;
+  padding-left: 1.45rem;
+  margin: 0.45em 0;
+}
+
+.note-editor-content ol {
+  list-style-type: decimal;
+  padding-left: 1.45rem;
+  margin: 0.45em 0;
+}
+
+.note-editor-content li {
+  margin: 0.25em 0;
+}
+
+/* Move bullet marker to the right side when right-aligned */
+.note-editor-content ul[style*="text-align: right"] {
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.note-editor-content ul[style*="text-align: right"] > li,
+.note-editor-content ul > li[style*="text-align: right"],
+.note-editor-content ul > li:has(> div[style*="text-align: right"]) {
+  list-style-type: none;
+  position: relative;
+  padding-left: 0;
+  padding-right: 1.45rem;
+  text-align: right;
+}
+
+.note-editor-content ul[style*="text-align: right"] > li::after,
+.note-editor-content ul > li[style*="text-align: right"]::after,
+.note-editor-content ul > li:has(> div[style*="text-align: right"])::after {
+  content: "•";
+  position: absolute;
+  right: 0.45rem;
+  top: 0;
+  font-size: 1.05em;
+  line-height: inherit;
+}
+
+.note-editor-content blockquote {
+  padding: 0.35rem 0.9rem;
+  margin: 0.65em 0;
+  border-radius: 0.5rem;
+  background-color: rgba(100, 116, 139, 0.08);
+  font-style: italic;
+}
+
+.note-editor-content img {
+  max-width: 100%;
+  border-radius: 0.75rem;
+  margin: 0.85em 0;
+  display: block;
+}
+
+/* Interactive Checklist items inside editor */
+.note-editor-content .note-todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.38em 0;
+  padding: 0.15rem 0;
+  text-align: left;
+}
+
+.note-editor-content .note-todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  margin-top: 0.28em;
+  border-radius: 5px;
+  border: 1.5px solid rgb(148 163 184);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.note-editor-content .note-todo-checkbox:checked {
+  background-color: #6d5bd0;
+  border-color: #6d5bd0;
+}
+
+.note-editor-content .note-todo-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 1.5px;
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.note-editor-content .note-todo-item[data-checked="true"] .note-todo-text {
+  text-decoration: line-through;
+  opacity: 0.58;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.custom-bg-light .note-editor-content,
+.custom-bg-light input[type="text"],
+.custom-bg-light textarea {
+  color: rgb(15 23 42);
+}
+
+.custom-bg-light .note-editor-content:empty::before,
+.custom-bg-light input[type="text"]::placeholder,
+.custom-bg-light textarea::placeholder {
+  color: rgba(15, 23, 42, 0.42);
+}
+
+.custom-bg-dark .note-editor-content,
+.custom-bg-dark input[type="text"],
+.custom-bg-dark textarea {
+  color: rgb(248 250 252);
+}
+
+.custom-bg-dark .note-editor-content:empty::before,
+.custom-bg-dark input[type="text"]::placeholder,
+.custom-bg-dark textarea::placeholder {
+  color: rgba(248, 250, 252, 0.45);
+}
+
+.custom-bg-dark .note-meta-muted {
+  color: rgba(248, 250, 252, 0.68) !important;
+}
+
+.custom-bg-light .note-meta-muted {
+  color: rgba(15, 23, 42, 0.62) !important;
+}
+
+@keyframes trash-countdown-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes trash-ring-progress {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 37.7;
+  }
+}
+
+.note-preview-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 26px), transparent 100%);
+}
+
+.note-title-textarea::-webkit-resizer {
+  background-color: transparent;
+  background-image: linear-gradient(
+    135deg,
+    transparent 55%,
+    rgba(100, 116, 139, 0.45) 55%,
+    rgba(100, 116, 139, 0.45) 62%,
+    transparent 62%,
+    transparent 74%,
+    rgba(100, 116, 139, 0.45) 74%,
+    rgba(100, 116, 139, 0.45) 81%,
+    transparent 81%
+  );
+}
+
+.note-title-textarea::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
